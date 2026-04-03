@@ -1,108 +1,99 @@
-# Assistant de Creation de Videos Courtes
+# Projet_Assistante
 
-Application Python avec interface Tkinter pour automatiser une chaine de creation de videos courtes (generation audio, generation de clips IA, assemblage video, suivi de progression).
+Assistant desktop Python (Tkinter) pour automatiser la creation de videos courtes: lecture de scripts, voix IA, generation de clips, montage et suivi de production.
 
-## 1. Objectif
+## Objectif
 
-Le projet vise a industrialiser une production de contenu court en automatisant:
+Accelerer un workflow de production de contenu video court avec un pipeline semi-automatique et une interface unique.
 
-- la lecture de scripts texte,
-- la generation de voix via ElevenLabs,
-- la generation de clips video IA,
-- l'assemblage final en MP4,
-- le suivi de progression de la serie.
+## Fonctionnalites
 
-## 2. Fonctionnalites principales
-
-- Interface graphique desktop avec journal d'execution.
-- Gestion de progression (`progress.json`) pour reprendre la serie.
-- Configuration centralisee (`config.json`).
-- Pipeline en 5 etapes depuis un script jusqu'a une video finale.
+- Interface graphique pour piloter la generation.
+- Gestion de progression via `progress.json`.
+- Configuration centralisee via `config.json`.
+- Pipeline en plusieurs etapes (script -> audio -> clips -> video finale).
 - Option d'upload YouTube (si credentials disponibles).
 
-## 3. Structure actuelle
-
-Le depot actuel contient:
+## Structure actuelle
 
 ```text
-Projet_Assistante/
-|- main.py
-|- config.json
-|- progress.json
-|- requirements.txt
-|- README.md
-|- .gitignore
-`- .github/
+main.py
+config.json
+progress.json
+requirements.txt
+.gitignore
+.github/
 ```
 
-Important: `main.py` importe des modules sous `src/` (`voice_generator`, `script_manager`, `video_editor`, etc.). Si ce dossier n'est pas present localement, l'application ne pourra pas se lancer tant qu'il n'est pas ajoute.
+Important: `main.py` importe des modules dans `src/` (`voice_generator`, `image_generator`, `video_ai_generator`, `video_editor`, `script_manager`, `youtube_uploader`).
 
-## 4. Prerequis
+Si ce dossier `src/` est absent, l'application ne peut pas demarrer.
+
+## Prerequis
 
 - Python 3.10+
-- FFmpeg installe et accessible depuis le PATH
+- FFmpeg installe et disponible dans le PATH
 - Cle API ElevenLabs
-- Optionnel: credentials Google pour upload YouTube
+- Optionnel: credentials Google API pour upload YouTube
 
-## 5. Installation
+## Installation
 
 ```bash
 python -m venv .venv
-# Windows PowerShell
-.venv\Scripts\Activate.ps1
+./.venv/Scripts/Activate.ps1
 pip install -r requirements.txt
 ```
 
-## 6. Configuration
+## Configuration
 
-Editer `config.json` et renseigner au minimum:
+Remplir `config.json` avec les champs minimaux:
 
 - `elevenlabs_api_key`
 - `scripts_folder`
 - `output_folder`
+- `voice_id` (optionnel mais recommande)
 
-Exemple minimal:
+Exemple:
 
 ```json
 {
-  "elevenlabs_api_key": "YOUR_KEY",
+  "elevenlabs_api_key": "YOUR_API_KEY",
   "scripts_folder": "Scripts-Yakuza-Lycee",
   "output_folder": "output_videos",
   "voice_id": "pNInz6obpgDQGcFmaJgB"
 }
 ```
 
-## 7. Utilisation
-
-Lancer l'interface:
+## Lancement
 
 ```bash
 python main.py
 ```
 
-Workflow recommande:
+## Workflow conseille
 
-1. Renseigner et sauvegarder la configuration API.
-2. Verifier le script courant.
-3. Lancer la creation de video.
-4. Verifier la sortie dans le dossier de sortie configure.
-5. Mettre a jour la progression.
+1. Ouvrir l'application et verifier la configuration.
+2. Sauvegarder la cle API.
+3. Charger le script courant.
+4. Lancer la creation video.
+5. Verifier le resultat dans le dossier de sortie.
+6. Mettre a jour la progression.
 
-## 8. Probleme connus
+## Securite
 
-- Si `src/` est absent: erreur d'import immediate.
-- Si FFmpeg est absent: echec de traitement audio/video.
-- Si la cle API est invalide: echec de generation de voix.
+- Ne jamais pousser de cle API reelle.
+- Conserver credentials et tokens hors depot.
+- Eviter de versionner les videos generees et fichiers temporaires.
 
-## 9. Securite GitHub
+## Probleme connus
 
-- Aucune cle API ne doit etre versionnee.
-- Garder `config.json` hors Git (deja dans `.gitignore`).
-- Ne jamais pousser `credentials.json`, tokens, ou dossiers de sortie.
+- Dossier `src/` manquant dans cette version du depot.
+- Dependance forte a FFmpeg et aux API externes.
+- Les erreurs reseau/API interrompent le pipeline.
 
-## 10. Roadmap technique
+## Feuille de route
 
-- Reintegrer proprement le dossier `src/` manquant.
-- Ajouter des tests minimaux (imports + validation config).
-- Ajouter un mode CLI sans interface graphique.
-- Ajouter un export des logs en fichier.
+- Reintegrer `src/` complet.
+- Ajouter des tests de disponibilite des services.
+- Ajouter mode CLI.
+- Ajouter gestion d'erreurs plus robuste et reprise automatique.
